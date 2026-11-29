@@ -357,7 +357,7 @@ export function SpaceShooterGame({ onStatusChange }: SpaceShooterGameProps) {
     const idleLoop = () => {
       if (gameStatusRef.current === "idle" || gameStatusRef.current === "over") {
         const ctx = canvas.getContext("2d");
-        if (ctx) {
+        if (ctx && gameBus.appLoaded) {
           const rect = canvas.getBoundingClientRect();
           renderIdle(ctx, rect.width, rect.height);
         }

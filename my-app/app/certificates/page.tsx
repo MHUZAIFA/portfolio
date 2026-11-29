@@ -205,15 +205,15 @@ export default function CertificatesPage() {
         initial="initial"
         animate="animate"
         variants={staggerContainer}
-        className="relative mx-auto max-w-7xl px-4 pb-24 pt-16 md:mt-12 md:px-8 md:pt-12"
+        className="relative mx-auto max-w-7xl px-4 pb-28 pt-24 md:mt-12 md:pb-24 md:px-8 md:pt-12"
       >
         <motion.p variants={staggerItem} className="mb-3 flex items-center gap-2 font-mono text-xs tracking-[0.3em] text-red-400">
           <Plane className="h-3.5 w-3.5" /> LICENCE &amp; RATINGS
         </motion.p>
-        <motion.h1 variants={staggerItem} className="mb-6 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+        <motion.h1 variants={staggerItem} className="mb-3 text-4xl font-bold text-white md:mb-6 md:text-4xl lg:text-5xl">
           Certificates
         </motion.h1>
-        <motion.p variants={staggerItem} className="mb-10 max-w-2xl text-sm text-white/75 md:text-base">
+        <motion.p variants={staggerItem} className="mb-8 max-w-2xl text-[15px] leading-relaxed text-white/75 md:mb-10 md:text-base">
           Every course I&apos;ve completed, logged like type ratings on a pilot&apos;s licence. Open one to inspect the
           original.
         </motion.p>

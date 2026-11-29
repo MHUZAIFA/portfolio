@@ -644,8 +644,11 @@ export function HeroParticleField({ sectionRef, nameRef, gameActive, onReady }: 
       raf = null;
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
-      if (started) step(dt, now);
-      draw(dt, now);
+      // The loading screen is still covering us: leave it the main thread.
+      if (gameBus.appLoaded) {
+        if (started) step(dt, now);
+        draw(dt, now);
+      }
       if (visible) raf = requestAnimationFrame(loop);
     };
 
