@@ -177,7 +177,7 @@ export class SplitFlapBoard {
         return at;
       });
       this.labels = cols.map((c, i) => ({ text: c.label, x: xs[i] }));
-      const row = (TILE_H + 0.6) * this.em;
+      const row = (TILE_H + 0.3) * this.em;
       let y = this.labelSize + 0.6 * this.em;
       const addRow = (id: string, f: Flight, color: string, statusColor: string, delay: number) => {
         [f.flight, f.dest, f.status].forEach((text, c) =>

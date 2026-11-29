@@ -245,7 +245,7 @@ export function LoadingScreen({ onReveal, onComplete }: LoadingScreenProps) {
       <div
         ref={boardRef}
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-32 top-28 origin-top will-change-transform [--pad:1.5rem] md:bottom-32 md:top-32 md:[--pad:2.5rem] [@media(max-height:480px)]:bottom-24 [@media(max-height:480px)]:top-20"
+        className="absolute inset-x-0 bottom-32 top-28 origin-top will-change-transform [--pad:1.5rem] md:bottom-28 md:top-28 md:[--pad:2.5rem] [@media(max-height:480px)]:bottom-24 [@media(max-height:480px)]:top-20"
       >
         <canvas
           ref={canvasRef}
@@ -257,7 +257,7 @@ export function LoadingScreen({ onReveal, onComplete }: LoadingScreenProps) {
           }}
         />
         {/* Fade the bottom rows out. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-black" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b md:h-1/3 from-transparent to-black" />
       </div>
 
       {/* ---------- Foreground ---------- */}
