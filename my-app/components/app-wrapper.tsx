@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import { LoadingScreen } from "@/components/loading-screen";
 import { Navigation } from "@/components/navigation";
 import { ViewTransitionResolver } from "@/components/view-transition-resolver";
@@ -15,6 +15,9 @@ let audioController: AudioController | null = null;
 
 export function AppWrapper({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
+  const [showLoader, setShowLoader] = useState(true);
+  const handleReveal = useCallback(() => setIsLoading(false), []);
+  const handleLoaderDone = useCallback(() => setShowLoader(false), []);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [showMouseEffects, setShowMouseEffects] = useState(false);
 
@@ -59,7 +62,7 @@ export function AppWrapper({ children }: { children: React.ReactNode }) {
 
   return (
     <MotionProvider>
-      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+      {showLoader && <LoadingScreen onReveal={handleReveal} onComplete={handleLoaderDone} />}
       {showMouseEffects && typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches && (
         <Suspense fallback={null}>
           <div className="hidden md:block">

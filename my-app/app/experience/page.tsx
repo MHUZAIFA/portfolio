@@ -589,17 +589,6 @@ const flightNumber = (duration: string) => {
   return `MH${yy}${mm}`;
 };
 
-const BOARD_NAMES: Record<string, string> = {
-  "Concordia University": "CONCORDIA",
-  "University of Mumbai": "MUMBAI UNIV",
-  "Willis Towers Watson": "WTW",
-  "Reliance Industries Limited": "RELIANCE",
-  "Fr. Conceicao Rodrigues Institute of Technology": "FCRIT",
-  "Homesfy Realty Pvt Ltd": "HOMESFY",
-  "CSI Computer FCRIT": "CSI FCRIT",
-};
-const boardName = (company: string) => (BOARD_NAMES[company] ?? company).toUpperCase().slice(0, 13);
-
 const TYPE_META: Record<Experience["type"], { label: string; gate: string; Icon: LucideIcon }> = {
   "full-time": { label: "Full-time", gate: "A", Icon: Building2 },
   internship: { label: "Internship", gate: "B", Icon: Building2 },
@@ -633,36 +622,6 @@ function Barcode({ seed, className = "" }: { seed: string; className?: string })
         <span key={i} className="bg-white/70" style={{ width: w }} />
       ))}
     </div>
-  );
-}
-
-type FlapTone = "amber" | "sky" | "emerald" | "white";
-const FLAP_TONE: Record<FlapTone, string> = {
-  amber: "text-amber-300",
-  sky: "text-sky-300",
-  emerald: "text-emerald-300",
-  white: "text-white/80",
-};
-
-function SplitFlap({ text, delay = 0, animate, tone = "amber" }: { text: string; delay?: number; animate: boolean; tone?: FlapTone }) {
-  return (
-    <span className="inline-flex gap-[2px]" aria-label={text}>
-      {text.split("").map((ch, i) => (
-        <motion.span
-          key={`${text}-${i}`}
-          initial={animate ? { rotateX: -90, opacity: 0 } : false}
-          animate={{ rotateX: 0, opacity: 1 }}
-          transition={{ delay: delay + i * 0.03, duration: 0.25, ease: "easeOut" }}
-          aria-hidden="true"
-          className={`relative inline-flex h-5 w-[0.8rem] md:h-6 md:w-[1rem] items-center justify-center rounded-[3px] bg-white/[0.07] font-mono text-[10px] md:text-[13px] font-semibold shadow-[inset_0_-1px_0_rgba(0,0,0,0.6)] ${
-            FLAP_TONE[tone]
-          }`}
-        >
-          {ch === " " ? " " : ch}
-          <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/70" />
-        </motion.span>
-      ))}
-    </span>
   );
 }
 
@@ -728,10 +687,6 @@ const formatMonths = (months: number, days: number) => {
   return [y && `${y} ${y === 1 ? "year" : "years"}`, m && `${m} ${m === 1 ? "month" : "months"}`].filter(Boolean).join(" ");
 };
 
-/** "1 year 11 months" → "1Y 11M" */
-const shortLength = (s: string) =>
-  s.replace(/(\d+)\s*(years?|yrs?)/gi, "$1Y").replace(/(\d+)\s*(months?|mos?)/gi, "$1M").replace(/(\d+)\s*days?/gi, "$1D").toUpperCase();
-
 type Trip = {
   lead: Experience; // most recent role
   first: Experience; // earliest role
@@ -765,7 +720,6 @@ function toTrip(members: Experience[]): Trip {
   };
 }
 
-const ALL_TRIPS = groupTrips(sortedExperiences).map(toTrip);
 
 /* ─────────────────────────────────────────────────────────
    Route map: the globe flies between the places I've worked
@@ -818,8 +772,6 @@ function buildRoute(rows: Experience[]): RouteStop[] {
 
 const ROUTE_STOPS = buildRoute(experiences);
 const ROUTE_CLUSTERS = clusterStops(ROUTE_STOPS, { Mumbai: "Mumbai region", "Downtown Montréal": "Montréal" });
-/** Any role id → the id of the trip (ticket) it belongs to. */
-const TRIP_OF = new Map(ALL_TRIPS.flatMap((t) => t.members.map((m) => [m.id, t.lead.id] as const)));
 
 function RoleDetails({ exp }: { exp: Experience }) {
   return (
@@ -1090,84 +1042,6 @@ function BoardingPass({
 }
 
 /* ─────────────────────────────────────────────────────────
-   Departures board
-   ───────────────────────────────────────────────────────── */
-
-/** Airport-style board listing every company worked for — the current one on top. */
-function DeparturesBoard({
-  legs,
-  animate,
-  onSelect,
-}: {
-  legs: Experience[];
-  animate: boolean;
-  onSelect: (id: string) => void;
-}) {
-  const [clock, setClock] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fmt = () =>
-      new Intl.DateTimeFormat("en-CA", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Toronto" }).format(new Date());
-    const first = setTimeout(() => setClock(fmt()), 0);
-    const t = setInterval(() => setClock(fmt()), 30_000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(t);
-    };
-  }, []);
-
-  const destinations = groupTrips(legs.filter(isWork)).map(toTrip);
-  const cols = "lg:grid-cols-[5.5rem_5.5rem_1fr_8rem_4rem_7rem]";
-
-  return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0c] shadow-2xl shadow-black/60">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 md:px-6">
-        <div className="flex items-center gap-2">
-          <AirlinerIcon className="h-4 w-4 rotate-45 text-amber-300" />
-          <span className="font-mono text-xs md:text-sm font-semibold tracking-[0.3em] text-amber-300">DEPARTURES</span>
-        </div>
-        <span className="font-mono text-xs tracking-widest text-white/50">YUL {clock ?? "--:--"}</span>
-      </div>
-
-      <div className={`hidden gap-3 px-6 pt-3 font-mono text-[10px] tracking-[0.2em] text-white/35 lg:grid ${cols}`}>
-        <span>DEPART</span>
-        <span>FLIGHT</span>
-        <span>DESTINATION</span>
-        <span>DURATION</span>
-        <span>GATE</span>
-        <span className="text-right">STATUS</span>
-      </div>
-
-      <ul className="divide-y divide-white/5 px-2 py-2 md:px-3">
-        {destinations.map((trip, i) => (
-          <li key={trip.lead.id}>
-            <button
-              type="button"
-              onClick={() => onSelect(trip.lead.id)}
-              className={`grid w-full grid-cols-[1fr_auto] items-center gap-3 rounded-lg px-2 py-2.5 text-left transition-colors hover:bg-white/[0.04] md:px-3 ${cols}`}
-            >
-              <span className="hidden font-mono text-sm text-white/70 lg:block">{trip.leg.depart}</span>
-              <span className="hidden font-mono text-sm font-semibold text-white lg:block">{flightNumber(trip.first.duration)}</span>
-              <span className="min-w-0 overflow-hidden">
-                <SplitFlap text={boardName(trip.lead.company)} delay={i * 0.08} animate={animate} />
-              </span>
-              <span className="hidden font-mono text-sm text-white/70 lg:block">{trip.leg.enRoute ? "—" : shortLength(trip.leg.length)}</span>
-              <span className="hidden font-mono text-sm text-white/70 lg:block">
-                {TYPE_META[trip.lead.type].gate}
-                {sortedExperiences.indexOf(trip.lead) + 1}
-              </span>
-              <span className="text-right">
-                <StatusPill enRoute={trip.leg.enRoute} />
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────
    Page
    ───────────────────────────────────────────────────────── */
 
@@ -1242,17 +1116,6 @@ export default function ExperiencePage() {
     };
   }, [filter]);
 
-  const selectLeg = (id: string) => {
-    hapticManager.light();
-    const target = sortedExperiences.find((e) => e.id === id);
-    if (target && !activeFilter.match(target)) setFilter("all");
-    const tripId = TRIP_OF.get(id) ?? id;
-    setExpandedId(tripId);
-    requestAnimationFrame(() =>
-      document.getElementById(`leg-${tripId}`)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" })
-    );
-  };
-
   return (
     <div className="relative min-h-screen overflow-hidden">
       {/* Background: faint grid + red horizon glow */}
@@ -1301,11 +1164,6 @@ export default function ExperiencePage() {
           </motion.section>
 
         </ExperienceRouteSection>
-
-        {/* Departures board */}
-        <motion.div variants={staggerItem} className="mb-10">
-          <DeparturesBoard legs={sortedExperiences} animate={!reduceMotion} onSelect={selectLeg} />
-        </motion.div>
 
         {/* Filters */}
         <motion.div variants={staggerItem} className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter experience">

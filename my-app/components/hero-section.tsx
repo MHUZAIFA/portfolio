@@ -77,7 +77,7 @@ export function HeroSection({ gameActive = false }: HeroSectionProps = {}) {
     <motion.section
       ref={sectionRef}
       style={{ opacity, scale, y }}
-      className="relative flex h-[calc(100vh-5rem)] flex-col items-center justify-center overflow-hidden px-4 text-center"
+      className="relative flex h-dvh flex-col items-center justify-center overflow-hidden px-4 pb-20 text-center"
     >
       {/* Animated Gradient Mesh Background - Optimized */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
