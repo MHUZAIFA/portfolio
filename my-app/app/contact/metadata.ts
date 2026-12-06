@@ -1,28 +1,21 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact - Mohammed Huzaifa",
+  title: "Contact",
   description: "Get in touch with Mohammed Huzaifa - Full Stack AI Developer and D365 Customizer. Contact me for collaboration opportunities, project inquiries, or professional networking.",
   keywords: ["contact", "Mohammed Huzaifa", "hire", "collaboration", "full stack AI developer", "D365 customizer", "email", "social media"],
   openGraph: {
-    title: "Contact - Mohammed Huzaifa",
+    title: "Contact | Mohammed Huzaifa",
     description: "Get in touch with Mohammed Huzaifa - Full Stack AI Developer and D365 Customizer. Contact me for collaboration opportunities and project inquiries.",
-    url: "https://mohammedhuzaifa.vercel.app/contact",
+    url: "/contact",
     type: "website",
-    images: [
-      {
-        url: "/imgs/huzaifa.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Contact Mohammed Huzaifa",
-      },
-    ],
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact - Mohammed Huzaifa",
+    title: "Contact | Mohammed Huzaifa",
     description: "Get in touch with Mohammed Huzaifa - Full Stack AI Developer and D365 Customizer",
-    images: ["/imgs/huzaifa.jpg"],
+    images: ["/twitter-image"],
   },
   alternates: {
     canonical: "/contact",

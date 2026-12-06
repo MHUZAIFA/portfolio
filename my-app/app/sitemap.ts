@@ -1,85 +1,34 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
+import { visibleProjectIds } from "@/lib/projects-data";
+
+type Entry = MetadataRoute.Sitemap[number];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://mohammedhuzaifa.vercel.app'
+  const lastModified = new Date();
 
-  // Static pages
-  const staticPages = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/projects`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/experience`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+  const pages: [string, Entry["changeFrequency"], number][] = [
+    ["", "weekly", 1],
+    ["/projects", "weekly", 0.9],
+    ["/about", "monthly", 0.8],
+    ["/experience", "monthly", 0.8],
+    ["/contact", "monthly", 0.7],
+    ["/certificates", "monthly", 0.6],
+    ["/recognitions", "monthly", 0.5],
+  ];
+
+  return [
+    ...pages.map(([path, changeFrequency, priority]) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified,
+      changeFrequency,
+      priority,
+    })),
+    ...visibleProjectIds.map((id) => ({
+      url: `${SITE_URL}/projects/${id}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/certificates`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/leaderboard`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/recognitions`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/testimonials`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-  ]
-
-  // Add dynamic project pages (you can expand this with actual project data)
-  const projectPages = [
-    'flight-deck-theme',
-    'git101-hackdecouverte',
-    'nlmeans-denoising',
-    'pure-black-theme',
-    'bpmn-studio',
-    'ai-bots',
-    'recyclevision',
-    'ai-report-workflow',
-    'metricstics',
-    'mytasks',
-    'snkrs',
-  ].map(projectId => ({
-    url: `${baseUrl}/projects/${projectId}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
-
-  return [...staticPages, ...projectPages]
+    })),
+  ];
 }

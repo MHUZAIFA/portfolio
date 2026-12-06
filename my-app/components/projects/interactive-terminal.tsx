@@ -649,11 +649,11 @@ export function InteractiveTerminal({
         case "gh":
           push(
             "success",
-            <span>→ opening {C.key("github.com/mohammedhuzaifa")}…</span>,
+            <span>→ opening {C.key("github.com/MHUZAIFA")}…</span>,
           );
           if (live) {
             window.open(
-              "https://github.com/mohammedhuzaifa",
+              "https://github.com/MHUZAIFA",
               "_blank",
               "noopener,noreferrer",
             );

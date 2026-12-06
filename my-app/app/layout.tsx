@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { AppWrapper } from "@/components/app-wrapper";
 import { StructuredData } from "@/components/structured-data";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,84 +20,83 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mohammed Huzaifa - Portfolio",
-    template: "%s | Mohammed Huzaifa"
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: "Portfolio website of Mohammed Huzaifa - Graduate Student, D365 Customizer, Full Stack AI Developer, UI/UX Designer. Explore my projects, skills, and experience in web development.",
-  keywords: ["Mohammed Huzaifa", "portfolio", "full stack AI developer", "D365 customizer", "UI/UX designer", "web developer", "graduate student", "React", "Next.js", "TypeScript"],
-  authors: [{ name: "Mohammed Huzaifa" }],
-  creator: "Mohammed Huzaifa",
-  publisher: "Mohammed Huzaifa",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  metadataBase: new URL("https://mohammedhuzaifa.vercel.app"),
-  alternates: {
-    canonical: "/",
-  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "Mohammed Huzaifa",
+    "Huzaifa Anjum",
+    "mhuzaifa",
+    "full stack AI developer",
+    "full stack developer Montreal",
+    "Dynamics 365 developer",
+    "D365 customizer",
+    "UI/UX designer",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "portfolio",
+  ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  formatDetection: { email: false, address: false, telephone: false },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://mohammedhuzaifa.vercel.app",
-    title: "Mohammed Huzaifa - Portfolio",
-    description: "Portfolio website of Mohammed Huzaifa - Graduate Student, D365 Customizer, Full Stack AI Developer, UI/UX Designer",
-    siteName: "Mohammed Huzaifa Portfolio",
-    images: [
-      {
-        url: "/imgs/huzaifa.jpg",
-        width: 1200,
-        height: 1200,
-        alt: "Mohammed Huzaifa - Full Stack AI Developer",
-      },
-    ],
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammed Huzaifa - Portfolio",
-    description: "Portfolio website of Mohammed Huzaifa - Graduate Student, D365 Customizer, Full Stack AI Developer, UI/UX Designer",
-    creator: "@mohammedhuzaifa",
-    images: ["/imgs/huzaifa.jpg"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    creator: "@_huzaifaanjum_",
   },
   robots: {
     index: true,
     follow: true,
-    nocache: true,
     googleBot: {
       index: true,
       follow: true,
-      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
   },
+  // Paste the token from Google Search Console / Bing Webmaster Tools into these env vars.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   icons: {
     icon: [
       { url: "/icon.jpg", sizes: "any" },
-      { url: "/favicon.ico", sizes: "any" }
+      { url: "/favicon.ico", sizes: "any" },
     ],
     shortcut: "/favicon.ico",
     apple: "/icon.jpg",
   },
   manifest: "/manifest.json",
-  category: "portfolio",
-  other: {
-    "theme-color": "#000000",
-    "color-scheme": "dark",
-    "msapplication-TileColor": "#000000",
-    "msapplication-config": "/browserconfig.xml",
-    "format-detection": "telephone=no",
-    "mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-status-bar-style": "black-translucent",
-    "apple-mobile-web-app-title": "Mohammed Huzaifa",
-    "application-name": "Mohammed Huzaifa Portfolio",
+  category: "technology",
+  appleWebApp: {
+    capable: true,
+    title: SITE_NAME,
+    statusBarStyle: "black-translucent",
   },
 };
 
@@ -107,7 +107,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <StructuredData />
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-PH68LQ7BFX"
         strategy="afterInteractive"
@@ -123,6 +122,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <StructuredData />
         <AppWrapper>{children}</AppWrapper>
       </body>
     </html>

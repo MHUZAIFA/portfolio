@@ -19,6 +19,17 @@ const nextConfig: NextConfig = {
   // Performance optimizations
   poweredByHeader: false,
   compress: true,
+  // Send the old Vercel URL to the custom domain so search engines move rankings over.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "mohammedhuzaifa.vercel.app" }],
+        destination: "https://mhuzaifa.dev/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
