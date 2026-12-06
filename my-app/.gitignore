@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Unused images kept locally, not deployed
+/public/imgs/huzaifa-og.jpg
+/public/imgs/picture.png
+/public/imgs/projects/HDC.png
+/public/imgs/projects/mockup_portfolio.png
+/public/imgs/projects/rilpms.png
+/public/imgs/logos/concordia.png
+/public/imgs/logos/reliance.jpeg
