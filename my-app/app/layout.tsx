@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { AppWrapper } from "@/components/app-wrapper";
 import { StructuredData } from "@/components/structured-data";
+import { SiteLinks } from "@/components/site-links";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
@@ -123,6 +124,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <StructuredData />
+        <SiteLinks />
         <AppWrapper>{children}</AppWrapper>
       </body>
     </html>

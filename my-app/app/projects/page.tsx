@@ -353,7 +353,7 @@ function HangarBay({
         >
           <Image
             src={project.thumbnail}
-            alt=""
+            alt={`${project.name} preview`}
             fill
             // The bay an image is flying back into loads right away, so the collapse never waits on it
             loading={named ? "eager" : undefined}

@@ -172,11 +172,12 @@ export function HeroSection({ gameActive = false }: HeroSectionProps = {}) {
           <div className="relative">
             <h1
               ref={nameRef}
-              aria-label="Mohammed Huzaifa"
               className={`mb-8 flex flex-col md:flex-row flex-wrap justify-center items-center gap-x-6 lg:gap-x-12 gap-y-1 text-4xl font-bold leading-[0.95] lg:text-8xl select-none transition-colors duration-500 ${
                 particlesReady ? "text-transparent" : "text-white"
               }`}
             >
+              {/* Real text for search engines and screen readers; the animated letters below are visual only */}
+              <span className="sr-only">Mohammed Huzaifa</span>
               {[firstName, lastName].map((word) => (
                 <span key={word} aria-hidden="true" className="flex flex-wrap justify-center items-center gap-x-2">
                   {word.split("").map((letter, index) => (
